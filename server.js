@@ -11,6 +11,7 @@
  */
 'use strict';
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 const express = require('express');
@@ -75,9 +76,22 @@ const COUNTRIES = [
 ];
 
 // ------------------------------------------------------------------- database
-const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
+// SnapDeploy (and some other hosts) run the app as a restricted user that
+// cannot create a `data` folder inside the app folder, which used to crash
+// startup with `EACCES: permission denied, mkdir 'data'`. If the configured
+// folder cannot be created, fall back to the OS temp dir instead of crashing.
+// Accounts still reset when the container restarts — same trade-off as the
+// /tmp DATA_DIR workaround, but now it happens automatically.
+let DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
+try {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+} catch (err) {
+  const fallback = path.join(os.tmpdir(), 'world-live-tv-data');
+  console.warn(`[world-live-tv] Cannot use DATA_DIR=${DATA_DIR} (${err.code || err.message}); falling back to ${fallback}`);
+  DATA_DIR = fallback;
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+}
 const DB_PATH = path.join(DATA_DIR, 'db.json');
-fs.mkdirSync(DATA_DIR, { recursive: true });
 function loadDb() {
   try { return JSON.parse(fs.readFileSync(DB_PATH, 'utf8')); }
   catch { return { users: [], sessions: {}, favorites: {} }; }
