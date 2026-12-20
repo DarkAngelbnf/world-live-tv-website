@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Live TV — Live TV, Radio &amp; Webcams Worldwide</title>
+<meta name="description" content="World Live TV: browse live TV, radio and webcams from around the world on an interactive globe. It hosts no streams — your browser plays public streams directly.">
+<link rel="stylesheet" href="/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="globe-dot" aria-hidden="true">🌍</span><div><strong>World Live TV</strong><small>Live TV · Radio · Webcams</small></div></div>
+  <nav class="tabs" role="tablist">
+    <button data-tab="explore" class="active">Explore</button>
+    <button data-tab="favorites">Saved <span id="favCount"></span></button>
+    <button data-tab="account">Account</button>
+    <button data-tab="pro" id="proTab">Go Pro</button>
+  </nav>
+  <div id="userChip" class="user-chip">Guest</div>
+</header>
+
+<main>
+  <div id="adBannerTop" class="ad-slot" hidden><span>Ad · placeholder — no real ad is loaded until AdMob is connected</span></div>
+
+  <section id="tab-explore" class="tab active">
+    <div class="hero">
+      <div class="globe-wrap">
+        <canvas id="globe" width="640" height="640" aria-label="Interactive globe — drag to spin, tap a country"></canvas>
+        <p class="hint">Drag the globe to spin it · tap a country dot to open it</p>
+      </div>
+      <div class="picker">
+        <div class="mode-row" role="group" aria-label="Mode">
+          <button data-mode="tv" class="active">📺 Live TV</button>
+          <button data-mode="radio">📻 Radio</button>
+          <button data-mode="webcams">📷 Webcams</button>
+        </div>
+        <input id="countrySearch" type="search" placeholder="Search countries…" autocomplete="off">
+        <div id="countryList" class="country-list"></div>
+        <p class="note">Webcams are <strong>live refreshing frames, not continuous video</strong>. Some TV streams may be offline or region-limited — the player will say so instead of going black.</p>
+      </div>
+    </div>
+
+    <div id="countryPanel" class="panel" hidden>
+      <div class="panel-head">
+        <h2 id="countryTitle"></h2>
+        <div class="panel-tools">
+          <input id="itemSearch" type="search" placeholder="Search in this country…" autocomplete="off">
+          <button id="surpriseBtn" class="btn secondary">🎲 Surprise me</button>
+          <button id="closeCountry" class="btn ghost">✕ Close</button>
+        </div>
+      </div>
+      <div id="categoryChips" class="chips"></div>
+      <div id="itemList" class="item-list"></div>
+      <p id="itemStatus" class="status"></p>
+    </div>
+
+    <div id="playerPanel" class="panel player-panel" hidden>
+      <div class="player-head"><h3 id="nowPlayingTitle"></h3><button id="closePlayer" class="btn ghost">✕ Close</button></div>
+      <video id="videoPlayer" controls playsinline></video>
+      <audio id="audioPlayer" controls style="width:100%"></audio>
+      <div id="webcamView" hidden>
+        <img id="webcamImg" alt="Live webcam frame">
+        <p id="webcamMeta" class="status"></p>
+        <p class="note">This is a live refreshing frame, not continuous video. It updates on the camera's own schedule.</p>
+      </div>
+      <p id="playerError" class="error" hidden></p>
+      <div class="player-actions">
+        <button id="retryBtn" class="btn secondary" hidden>↻ Retry</button>
+        <button id="nextSourceBtn" class="btn secondary" hidden>Try next source</button>
+        <button id="pipBtn" class="btn">⛶ Picture-in-picture</button>
+        <button id="favBtn" class="btn">♡ Save to favorites</button>
+      </div>
+      <p id="proNote" class="note"></p>
+    </div>
+  </section>
+
+  <section id="tab-favorites" class="tab">
+    <h2>Saved favorites</h2>
+    <p id="favStatus" class="status"></p>
+    <div id="favList" class="item-list"></div>
+  </section>
+
+  <section id="tab-account" class="tab">
+    <h2>Account</h2>
+    <div id="accountBox" class="card"></div>
+    <div class="card">
+      <h3>Sign in</h3>
+      <form id="signinForm"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><button class="btn primary" type="submit">Sign in</button></form>
+      <h3>Create an account</h3>
+      <form id="signupForm"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password (8+ characters)" required minlength="8"><button class="btn primary" type="submit">Create account</button></form>
+      <button id="guestBtn" class="btn secondary">Continue as guest</button>
+      <p id="authMsg" class="status"></p>
+      <p class="note">Watching never requires an account. Your password is stored only as a hash — never in plain text. There is no password reset by email in this version; the site says so instead of offering a dead link.</p>
+    </div>
+  </section>
+
+  <section id="tab-pro" class="tab">
+    <h2>World Live TV Pro</h2>
+    <p class="note">The streams themselves are always free — Pro pays only for app features. <strong id="stripeModeNote"></strong></p>
+    <div class="card" id="proCard"></div>
+    <div class="card">
+      <h3>Pro benefits</h3>
+      <ul id="proBenefits"></ul>
+      <p class="note">Free accounts: up to 10 favorites, and ads between screens. Pro: unlimited favorites, no ads, picture-in-picture and casting.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>World Live TV hosts no streams. Live TV comes from public IPTV-org playlists, radio from Radio Browser, webcams from the OpenEye public catalog. <a href="/privacy">Privacy policy</a></p>
+  <p class="note">Some streams are geo-blocked or go offline without warning — that is normal for public directories.</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

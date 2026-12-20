@@ -1,0 +1,39 @@
+# Render Blueprint — World Live TV website
+# Deploy: push this repo to GitHub, then in Render go to
+# New -> Blueprint -> pick the repo. Render creates the web service
+# and the persistent disk from this file. Free plan to test.
+services:
+  - type: web
+    name: world-live-tv
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    disks:
+      - name: world-live-tv-data
+        mountPath: /data
+        sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATA_DIR
+        value: /data
+      # BASE_URL is picked up from Render's own RENDER_EXTERNAL_URL by
+      # server.js, so no need to set it here. Update it only if you add
+      # a custom domain (then set BASE_URL=https://your-domain).
+      - key: STRIPE_MODE
+        value: test
+      # Stripe / AdMob stay as placeholders (demo mode, nothing charged)
+      # until real keys are added in the Render dashboard.
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_PUBLISHABLE_KEY
+        sync: false
+      - key: STRIPE_PRICE_MONTHLY
+        sync: false
+      - key: STRIPE_PRICE_YEARLY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
