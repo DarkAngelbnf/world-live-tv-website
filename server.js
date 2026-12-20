@@ -117,7 +117,14 @@ function isPro(u) { return !!u && !!u.isPro; }
 // ------------------------------------------------------------------- helpers
 app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
+// Michelle's GitHub upload put index.html/app.js/styles.css at the repo ROOT,
+// not inside a public/ folder, so express.static('public') found nothing and
+// every page fell through to a 500 error. Serve from public/ when it exists,
+// otherwise serve from the repo root itself.
+const STATIC_DIR = fs.existsSync(path.join(__dirname, 'public', 'index.html'))
+  ? path.join(__dirname, 'public')
+  : __dirname;
+app.use(express.static(STATIC_DIR, { maxAge: '1h' }));
 function sendJson(res, code, obj) { res.status(code).json(obj); }
 const asyncHandler = fn => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
@@ -335,8 +342,8 @@ app.post('/api/billing/webhook', express.raw({ type: 'application/json' }), asyn
 }));
 
 // ------------------------------------------------------------------------ SPA
-app.get('/privacy', (req, res) => res.sendFile(path.join(__dirname, 'public', 'privacy.html')));
-app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+app.get('/privacy', (req, res) => res.sendFile(path.join(STATIC_DIR, 'privacy.html')));
+app.get('*', (req, res) => res.sendFile(path.join(STATIC_DIR, 'index.html')));
 app.use((err, req, res, next) => { console.error(err); sendJson(res, 500, { error: 'Something went wrong on the server. Please try again.' }); });
 
 app.listen(PORT, () => console.log(`World Live TV running at ${BASE_URL} — Stripe mode: ${stripeLive ? 'LIVE (payments enabled)' : stripeConfigured ? 'test (Stripe test keys)' : 'demo (no Stripe keys — no charges possible)'}`));
