@@ -1,4 +1,4 @@
-# World Live TV — Standalone Website
+# World Live TV — Standalone Website.
 
 A complete, original, deployable website: live TV, radio, and webcams from
 around the world — **not a Muse artifact, a real codebase you can host
@@ -17,7 +17,7 @@ live frames from public catalogs (see "Where the content comes from").
   search. Geo-blocked and "Not 24/7" channels are badged and sorted behind
   unrestricted ones. Up to 3 stream URLs per channel are tried as fallbacks;
   a failed, offline, or region-limited stream shows a clear error with
-  Retry / Try next source — never a silent black screen.
+  Retry / Try next source, never a silent black screen.
 - **Radio** — stations for the selected country, with genre chips, ordered
   by community votes.
 - **Webcams** — live **refreshing frames, not continuous video**, from a
