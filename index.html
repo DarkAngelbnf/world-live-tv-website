@@ -24,54 +24,67 @@
   <div id="adBannerTop" class="ad-slot" hidden><span>Ad · placeholder — no real ad is loaded until AdMob is connected</span></div>
 
   <section id="tab-explore" class="tab active">
-    <div class="hero">
-      <div class="globe-wrap">
+    <div class="explore-shell">
+      <!-- LEFT: large globe. The mini-player floats over it, never pushing anything down. -->
+      <div class="globe-pane" id="globePane">
         <canvas id="globe" width="640" height="640" aria-label="Interactive globe — drag to spin, tap a country"></canvas>
         <p class="hint">Drag the globe to spin it · tap a country dot to open it</p>
+
+        <div id="miniPlayer" class="mini-player" hidden>
+          <div class="mini-title"><span id="nowPlayingTitle"></span><button id="closePlayer" class="mini-x" title="Close player" aria-label="Close player">✕</button></div>
+          <div class="mini-media">
+            <video id="videoPlayer" controls playsinline></video>
+            <audio id="audioPlayer" controls></audio>
+            <div id="webcamView" hidden>
+              <img id="webcamImg" alt="Live webcam frame">
+              <p id="webcamMeta" class="status"></p>
+            </div>
+          </div>
+          <p id="playerError" class="error" hidden></p>
+          <div class="mini-actions" id="playerActions" hidden>
+            <button id="retryBtn" class="btn secondary" hidden>↻ Retry</button>
+            <button id="nextSourceBtn" class="btn secondary" hidden>Try next source</button>
+          </div>
+          <div class="mini-bar">
+            <button id="favBtn" class="mini-btn" title="Save to favorites">♡ Save</button>
+            <button id="shareBtn" class="mini-btn" title="Share this channel">↗ Share</button>
+            <button id="pipBtn" class="mini-btn" title="Picture-in-picture">⛶ PiP</button>
+            <button id="expandBtn" class="mini-btn" title="Expand player">⤢ Expand</button>
+            <button id="fsBtn" class="mini-btn" title="Fullscreen">⛶ Fullscreen</button>
+          </div>
+          <p id="proNote" class="note"></p>
+        </div>
       </div>
-      <div class="picker">
+
+      <!-- RIGHT: fixed side panel. Search on top, list below, scrolling inside the panel only. -->
+      <aside class="side-panel" id="sidePanel">
         <div class="mode-row" role="group" aria-label="Mode">
           <button data-mode="tv" class="active">📺 Live TV</button>
           <button data-mode="radio">📻 Radio</button>
           <button data-mode="webcams">📷 Webcams</button>
         </div>
-        <input id="countrySearch" type="search" placeholder="Search countries…" autocomplete="off">
-        <div id="countryList" class="country-list"></div>
-        <p class="note">Webcams are <strong>live refreshing frames, not continuous video</strong>. Some TV streams may be offline or region-limited — the player will say so instead of going black.</p>
-      </div>
-    </div>
-
-    <div id="countryPanel" class="panel" hidden>
-      <div class="panel-head">
-        <h2 id="countryTitle"></h2>
-        <div class="panel-tools">
-          <input id="itemSearch" type="search" placeholder="Search in this country…" autocomplete="off">
-          <button id="surpriseBtn" class="btn secondary">🎲 Surprise me</button>
-          <button id="closeCountry" class="btn ghost">✕ Close</button>
+        <input id="countrySearch" type="search" placeholder="Search countries…" autocomplete="off" aria-label="Search">
+        <div id="countryHeader" class="country-header" hidden>
+          <button id="backBtn" class="back-btn" title="Back to countries" aria-label="Back to countries">←</button>
+          <div class="country-head-text"><b id="countryTitle"></b><small id="countrySub"></small></div>
         </div>
-      </div>
-      <div id="categoryChips" class="chips"></div>
-      <div id="itemList" class="item-list"></div>
-      <p id="itemStatus" class="status"></p>
-    </div>
+        <div id="categoryChips" class="chips" hidden></div>
 
-    <div id="playerPanel" class="panel player-panel" hidden>
-      <div class="player-head"><h3 id="nowPlayingTitle"></h3><button id="closePlayer" class="btn ghost">✕ Close</button></div>
-      <video id="videoPlayer" controls playsinline></video>
-      <audio id="audioPlayer" controls style="width:100%"></audio>
-      <div id="webcamView" hidden>
-        <img id="webcamImg" alt="Live webcam frame">
-        <p id="webcamMeta" class="status"></p>
-        <p class="note">This is a live refreshing frame, not continuous video. It updates on the camera's own schedule.</p>
-      </div>
-      <p id="playerError" class="error" hidden></p>
-      <div class="player-actions">
-        <button id="retryBtn" class="btn secondary" hidden>↻ Retry</button>
-        <button id="nextSourceBtn" class="btn secondary" hidden>Try next source</button>
-        <button id="pipBtn" class="btn">⛶ Picture-in-picture</button>
-        <button id="favBtn" class="btn">♡ Save to favorites</button>
-      </div>
-      <p id="proNote" class="note"></p>
+        <div id="countryListWrap" class="list-wrap">
+          <div id="countryList" class="country-list"></div>
+          <p class="note side-note">Select a country to see its channels. Tap a channel to play it — the list stays right here.</p>
+        </div>
+
+        <div id="itemListWrap" class="list-wrap" hidden>
+          <div class="panel-tools">
+            <button id="surpriseBtn" class="btn secondary">🎲 Surprise me</button>
+            <span id="itemCount" class="status"></span>
+          </div>
+          <div id="itemList" class="item-list"></div>
+          <p id="itemStatus" class="status"></p>
+        </div>
+        <p class="note side-note">Webcams are <strong>live refreshing frames, not continuous video</strong>. Some TV streams may be offline or region-limited — the player will say so instead of going black.</p>
+      </aside>
     </div>
   </section>
 
